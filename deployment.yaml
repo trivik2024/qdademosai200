@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: aks-api
+  labels:
+    app: aks-api
+    version: v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: aks-api
+      version: v1
+  template:
+    metadata:
+      labels:
+        app: aks-api
+        version: v1
+    spec:
+      containers:
+        - name: aks-api
+          image: ACR_LOGIN_SERVER/aks-api:latest
+          imagePullPolicy: Always
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          env:
+            - name: OPENAI_API_ENDPOINT
+              value: "FOUNDRY_ENDPOINT"
+            - name: OPENAI_DEPLOYMENT_NAME
+              value: "gpt-5-mini"
+            - name: OPENAI_API_VERSION
+              value: "2024-12-01-preview"
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 30
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
