@@ -383,8 +383,6 @@ If you used a shared resource group, **do not delete it**. Ask your instructor w
 ## Further reading
 
 - [AI-200 study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-200)
-- [Build a container image using ACR Tasks](https://learn.microsoft.com/en-us/azure/container-registry/container-registry-quickstart-task-cli)
-- [Deploy an existing image to Azure Container Apps](https://learn.microsoft.com/en-us/azure/container-apps/get-started-existing-container-image)
 
 ---
 
